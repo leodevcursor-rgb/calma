@@ -456,7 +456,7 @@ html.calma-in #authView{display:none!important}
       <div class="favlist" id="favList"></div>
       <div class="hist">
         <h3>Histórico breve</h3>
-        <p class="privacy">Só o que você escolher anotar depois de uma prática. Fica apenas neste aparelho.</p>
+        <p class="privacy">Só o que você escolher anotar depois de uma prática. Fica salvo na sua conta.</p>
         <ol id="histList"></ol>
         <div><button class="linkbtn muted" type="button" id="clearHist">Apagar histórico</button></div>
       </div>
@@ -469,7 +469,7 @@ html.calma-in #authView{display:none!important}
     <div class="sec-head">
       <span class="label">Modo terapeuta + paciente</span>
       <h2>Usar com meu terapeuta</h2>
-      <p>Para preencher juntos no fim de uma prática, na sessão ou entre sessões. O registro fica só neste aparelho até você copiar.</p>
+      <p>Para preencher juntos no fim de uma prática, na sessão ou entre sessões. O registro fica salvo na sua conta, e você ainda pode copiar o texto.</p>
     </div>
     <div class="two">
       <form class="form" id="regForm" autocomplete="off">
@@ -929,12 +929,12 @@ function openSafety(urgent){
     '</div>'+
     '<p class="privacy">Números válidos no Brasil. Fora do Brasil, procure o serviço de emergência local.</p>'+
     '<div class="meta-box"><b>Sobre este app.</b> É um recurso psicoeducativo de apoio. Não faz diagnóstico, não orienta sobre medicação e não substitui avaliação, psicoterapia ou atendimento profissional.</div>'+
-    '<div class="meta-box"><b>Privacidade.</b> O app não tem conta nem envia dados. Favoritas, anotações e histórico ficam só neste aparelho e navegador. Você pode apagar tudo agora. <button class="linkbtn" type="button" id="wipe">Apagar meus dados deste aparelho</button> <span id="wipeOk" class="status"></span></div>'+
+    '<div class="meta-box"><b>Privacidade.</b> Favoritas, anotações e histórico ficam na sua conta, depois do login. <button class="linkbtn" type="button" id="wipe">Apagar meus dados</button> <span id="wipeOk" class="status"></span></div>'+
     '<div class="cv-actions"><button class="btn btn-primary" type="button" id="sfClose">Fechar</button></div></div>';
   render(html, "Ajuda agora");
   ovBody.querySelectorAll("[data-copy]").forEach(function(b){ b.addEventListener("click", function(){ var v=b.getAttribute("data-copy"); try{ navigator.clipboard.writeText(v).then(function(){ b.textContent="Copiado"; },function(){ b.textContent=v; }); }catch(e){ b.textContent=v; } }); });
   on("sfClose", closeOv);
-  on("wipe", function(){ favs=[];favNotes={};hist=[];prefs={noBreath:false}; ["favs","favNotes","hist","prefs","reg"].forEach(function(k){ mem[k]=undefined; try{localStorage.removeItem("calma:"+k);}catch(e){} }); renderGrid(); renderFavs(); renderHist(); loadDraft(); document.getElementById("wipeOk").textContent="Apagado."; });
+  on("wipe", function(){ favs=[];favNotes={};hist=[];prefs={noBreath:false}; ["favs","favNotes","hist","prefs","reg"].forEach(function(k){ mem[k]=undefined; try{localStorage.removeItem("calma:"+k);}catch(e){} }); renderGrid(); renderFavs(); renderHist(); loadDraft(); document.getElementById("wipeOk").textContent="Apagado."; if(window.CalmaApi) CalmaApi.putState({favs:[],favNotes:{},hist:[],prefs:{noBreath:false},reg:{}}).catch(function(){}); });
 }
 document.getElementById("navHelp").addEventListener("click", function(){ openSafety(false); });
 document.getElementById("footHelp").addEventListener("click", function(){ openSafety(false); });
