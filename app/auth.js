@@ -1,6 +1,5 @@
 (function () {
   var api = window.CalmaApi;
-  var mode = "login";
   var booted = false;
 
   function $(id) {
@@ -16,22 +15,6 @@
     }
     el.hidden = false;
     el.textContent = msg;
-  }
-
-  function setMode(next) {
-    mode = next;
-    var reg = next === "register";
-    $("authTabLogin").setAttribute("aria-selected", String(!reg));
-    $("authTabReg").setAttribute("aria-selected", String(reg));
-    $("authTitle").textContent = reg ? "Criar conta" : "Entrar";
-    $("authLede").textContent = reg
-      ? "A conta é do terapeuta. A senha precisa de pelo menos 8 caracteres."
-      : "E-mail e senha do terapeuta.";
-    $("authSubmit").textContent = reg ? "Criar conta" : "Entrar";
-    $("authNameWrap").hidden = !reg;
-    $("authPassHint").hidden = !reg;
-    $("authPass").autocomplete = reg ? "new-password" : "current-password";
-    showErr("authErr", "");
   }
 
   function showTerms() {
@@ -67,26 +50,17 @@
     });
   }
 
-  $("authTabLogin").addEventListener("click", function () { setMode("login"); });
-  $("authTabReg").addEventListener("click", function () { setMode("register"); });
-
   $("authForm").addEventListener("submit", function (e) {
     e.preventDefault();
     showErr("authErr", "");
     var email = $("authEmail").value.trim();
     var password = $("authPass").value;
-    var name = $("authName").value.trim();
     if (!email || !password) {
       showErr("authErr", "Informe e-mail e senha.");
       return;
     }
-    if (mode === "register" && password.length < 8) {
-      showErr("authErr", "A senha deve ter pelo menos 8 caracteres.");
-      return;
-    }
     $("authSubmit").disabled = true;
-    var req = mode === "register" ? api.register(email, password, name) : api.login(email, password);
-    req.then(afterAuth).catch(function (err) {
+    api.login(email, password).then(afterAuth).catch(function (err) {
       showErr("authErr", err.message || "Não foi possível entrar.");
     }).then(function () {
       $("authSubmit").disabled = false;

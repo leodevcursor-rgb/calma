@@ -330,16 +330,11 @@ html.calma-in #authView{display:none!important}
       <p class="lede">Entre com sua conta para abrir o baralho. Favoritos, histórico e o registro da sessão ficam salvos nela.</p>
     </div>
     <div class="authcard" id="authFormBox">
-      <div class="seg" role="tablist" aria-label="Entrar ou criar conta">
-        <button type="button" class="tab" id="authTabLogin" data-auth="login" aria-selected="true">Entrar</button>
-        <button type="button" class="tab" id="authTabReg" data-auth="register" aria-selected="false">Criar conta</button>
-      </div>
       <h2 id="authTitle">Entrar</h2>
       <p class="note" id="authLede">E-mail e senha do terapeuta.</p>
       <form id="authForm" novalidate>
-        <label class="field" id="authNameWrap" hidden><b>Seu nome</b><input class="inp" type="text" id="authName" autocomplete="name" maxlength="120" placeholder="Como quer ser chamado(a)"></label>
         <label class="field"><b>E-mail</b><input class="inp" type="email" id="authEmail" autocomplete="username" required placeholder="voce@exemplo.com"></label>
-        <label class="field"><b>Senha</b><input class="inp" type="password" id="authPass" autocomplete="current-password" required placeholder="Senha"><small id="authPassHint" hidden>Use pelo menos 8 caracteres.</small></label>
+        <label class="field"><b>Senha</b><input class="inp" type="password" id="authPass" autocomplete="current-password" required placeholder="Senha"></label>
         <div class="msg err" id="authErr" role="alert" hidden></div>
         <div class="actions"><button class="btn btn-primary" type="submit" id="authSubmit">Entrar</button></div>
       </form>
