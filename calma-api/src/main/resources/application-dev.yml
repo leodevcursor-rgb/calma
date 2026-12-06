@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/calma
+    username: ${CALMA_DB_USER:postgres}
+    password: ${CALMA_DB_PASSWORD:calma123}
+  flyway:
+    enabled: false
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+calma:
+  # Cria demo@asa.local / demo1234 no primeiro boot (somente dev)
+  demo-user:
+    enabled: true
+
+logging:
+  level:
+    br.com.asa.calma: INFO
+    org.springframework.security: INFO

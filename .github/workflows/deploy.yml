@@ -1,0 +1,61 @@
+name: Deploy CALMA to Hostinger
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar CALMA no VPS (isolado)
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: 200.141.20.75
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 40m
+          script: |
+            set -euo pipefail
+            # Isolamento: NÃO tocar odisseia, act, retomada, trilhas, mti ou pilulas.
+            # CALMA: /opt/calma-src, projeto Docker "calma", porta 8094.
+
+            if ! command -v git >/dev/null; then
+              apt-get update
+              apt-get install -y git
+            fi
+            mkdir -p /opt/calma-src
+            if [ ! -d /opt/calma-src/.git ]; then
+              git clone https://github.com/leodevcursor-rgb/calma.git /opt/calma-src
+            else
+              git -C /opt/calma-src remote set-url origin https://github.com/leodevcursor-rgb/calma.git
+            fi
+            git -C /opt/calma-src fetch origin main
+            git -C /opt/calma-src reset --hard origin/main
+
+            umask 077
+            cat > /opt/calma-src/.env <<EOF
+            POSTGRES_USER=calma
+            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
+            CALMA_JWT_SECRET=${{ secrets.CALMA_JWT_SECRET }}
+            CALMA_TERMS_VERSION=2026-10
+            CALMA_HOST_PORT=8094
+            EOF
+
+            systemctl enable --now docker
+
+            docker compose -p calma -f /opt/calma-src/docker-compose.yml --project-directory /opt/calma-src up -d --build
+            docker compose -p calma -f /opt/calma-src/docker-compose.yml --project-directory /opt/calma-src ps
+
+            for i in 1 2 3 4 5 6 7 8 9 10 11 12 15 18 20; do
+              html=$(curl -fsS http://127.0.0.1:8094/ || true)
+              if echo "$html" | grep -F 'id="authFormBox"' >/dev/null; then
+                echo "CALMA OK em :8094"
+                exit 0
+              fi
+              sleep 3
+            done
+            echo "A porta 8094 nao esta servindo o CALMA."
+            docker logs calma-api --tail 80 || true
+            docker logs calma-web --tail 40 || true
+            exit 1

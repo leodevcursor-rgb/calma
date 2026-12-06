@@ -1,0 +1,66 @@
+# Stack isolada do CALMA — não compartilha rede, volume nem containers com as outras trilhas.
+# Porta host 8094 (odisseia 8087, act 8088, retomada 8089, trilhas 8090, mti 8092, pilulas 8093).
+name: calma
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: calma-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: calma
+      POSTGRES_USER: ${POSTGRES_USER:-calma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+    volumes:
+      - calma-pgdata:/var/lib/postgresql/data
+      - ./app/sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ./app/sql/002_seed_demo.sql:/docker-entrypoint-initdb.d/002_seed_demo.sql:ro
+    networks:
+      - calma-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d calma"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./calma-api
+    container_name: calma-api
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/calma?stringtype=unspecified
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-calma}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+      CALMA_JWT_SECRET: ${CALMA_JWT_SECRET:?Defina CALMA_JWT_SECRET}
+      CALMA_TERMS_VERSION: ${CALMA_TERMS_VERSION:-2026-10}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - calma-net
+    expose:
+      - "8080"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: calma-web
+    restart: unless-stopped
+    ports:
+      - "${CALMA_HOST_PORT:-8094}:80"
+    depends_on:
+      - api
+    networks:
+      - calma-net
+
+networks:
+  calma-net:
+    name: calma-net
+    driver: bridge
+
+volumes:
+  calma-pgdata:
+    name: calma-pgdata

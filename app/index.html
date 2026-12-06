@@ -1,0 +1,1001 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Baralho da Calma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap">
+<style>
+/* Layout: app de uma página — faixa de boas-vindas com check-in, protocolo C·A·L·M·A, biblioteca, áreas pessoais; práticas abrem numa folha sobreposta. */
+:root{
+  --bg:#FAF8FC; --surface:#FFFFFF; --tint:#F3EFF8; --line:#E5DFEF;
+  --ink:#3A2E78; --text:#2A2440; --muted:#6B6482; --accent:#1C9FB2; --accent-bg:#E3F4F6;
+  --btn:#3A2E78; --btn-text:#FFFFFF; --danger:#B3263E; --danger-bg:#FBE9EC;
+  --c:#D6437A; --c-bg:#FCE7EF; --a1:#C98A0B; --a1-bg:#FCF1D6; --l:#2C8566; --l-bg:#E2F2EA;
+  --m:#2396C6; --m-bg:#E0F1F9; --a2:#8252C0; --a2-bg:#EFE6FA;
+  --shadow:0 14px 34px -18px rgba(58,46,120,.35);
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15121E; --surface:#1F1A2C; --tint:#262036; --line:#352D48;
+  --ink:#CFC3FF; --text:#EEEAF6; --muted:#ABA3BF; --accent:#5FD0DE; --accent-bg:#133138;
+  --btn:#CFC3FF; --btn-text:#1B1530; --danger:#FF8FA2; --danger-bg:#3A1A22;
+  --c:#FF8DB4; --c-bg:#3A1B29; --a1:#F2C055; --a1-bg:#362A12; --l:#6FD3A9; --l-bg:#15302A;
+  --m:#6DC7EE; --m-bg:#132C39; --a2:#C3A0F2; --a2-bg:#2B2040;
+  --shadow:0 14px 34px -18px rgba(0,0,0,.7); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#15121E; --surface:#1F1A2C; --tint:#262036; --line:#352D48;
+  --ink:#CFC3FF; --text:#EEEAF6; --muted:#ABA3BF; --accent:#5FD0DE; --accent-bg:#133138;
+  --btn:#CFC3FF; --btn-text:#1B1530; --danger:#FF8FA2; --danger-bg:#3A1A22;
+  --c:#FF8DB4; --c-bg:#3A1B29; --a1:#F2C055; --a1-bg:#362A12; --l:#6FD3A9; --l-bg:#15302A;
+  --m:#6DC7EE; --m-bg:#132C39; --a2:#C3A0F2; --a2-bg:#2B2040;
+  --shadow:0 14px 34px -18px rgba(0,0,0,.7); color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:0}
+h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:20px}
+@media (max-width:480px){.wrap{padding-inline:16px}}
+.label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hand{font-family:var(--hand);color:var(--accent);font-size:1.35rem;line-height:1.2}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.brand{font-family:var(--display);font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:baseline;gap:2px}
+.brand .dots span{font-weight:600}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:8px 10px;border-radius:8px}
+.nav-links a:hover{color:var(--ink);background:var(--tint)}
+.help-btn{white-space:nowrap;border:1.5px solid var(--danger);color:var(--danger);background:transparent;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.85rem;cursor:pointer}
+.help-btn:hover{background:var(--danger-bg)}
+
+/* ---------- letters ---------- */
+.L-C{--k:var(--c);--kb:var(--c-bg)} .L-A1{--k:var(--a1);--kb:var(--a1-bg)} .L-L{--k:var(--l);--kb:var(--l-bg)} .L-M{--k:var(--m);--kb:var(--m-bg)} .L-A2{--k:var(--a2);--kb:var(--a2-bg)}
+.letter{font-family:var(--body);font-weight:700;color:var(--k);background:var(--kb);width:2.1em;height:2.1em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+/* ---------- hero ---------- */
+.hero{padding-block:44px 52px;background:
+  radial-gradient(520px 320px at 8% 0%,var(--c-bg),transparent 70%),
+  radial-gradient(520px 360px at 92% 10%,var(--m-bg),transparent 70%),
+  radial-gradient(600px 300px at 60% 110%,var(--a2-bg),transparent 70%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.hero-visual{display:none}}
+.hero h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1;margin:10px 0 6px}
+.calma-word{display:flex;gap:.08em;font-family:var(--body);font-weight:700;font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:.2em;margin-bottom:14px}
+.calma-word span:nth-child(1){color:var(--c)}.calma-word span:nth-child(2){color:var(--a1)}.calma-word span:nth-child(3){color:var(--l)}.calma-word span:nth-child(4){color:var(--m)}.calma-word span:nth-child(5){color:var(--a2)}
+.hero .lede{color:var(--muted);max-width:52ch;font-size:1.05rem}
+.checkin{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.checkin h2{font-size:1.45rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.93rem;cursor:pointer;color:var(--text)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--btn-text)}
+.chip.risk{border-style:dashed;color:var(--danger);border-color:var(--danger)}
+.chip.risk:hover{background:var(--danger-bg)}
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media (max-width:480px){.entry{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;border:1.5px solid transparent;text-decoration:none;font-size:.97rem;text-align:center}
+.btn-primary{background:var(--btn);color:var(--btn-text)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--tint)}
+.btn-soft{background:var(--tint);color:var(--ink)}
+.btn-soft:hover{background:var(--line)}
+.btn small{display:block;font-weight:500;opacity:.8;font-size:.8rem}
+.btn-stack{flex-direction:column;gap:0;align-items:flex-start;text-align:left;padding:14px 16px}
+.orient{margin-top:14px;font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.orient b{color:var(--ink);font-weight:600}
+.hero-visual{display:flex;justify-content:center}
+.fan{position:relative;width:min(300px,70vw);aspect-ratio:2/3}
+.fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.fan img:nth-child(1){transform:rotate(-10deg) translate(-26px,10px)}
+.fan img:nth-child(2){transform:rotate(7deg) translate(24px,-2px)}
+.fan img:nth-child(3){transform:rotate(-1deg)}
+@media (max-width:860px){.fan{width:min(200px,52vw)}}
+
+/* ---------- sections ---------- */
+section{padding-block:56px}
+.sec-head{max-width:680px;margin-bottom:28px;display:grid;gap:8px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.sec-head p{color:var(--muted)}
+.band{background:var(--tint);border-block:1px solid var(--line)}
+
+/* protocol */
+.proto{display:grid;gap:12px}
+.proto-row{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:14px;padding:16px 18px}
+.proto-row .letter{font-size:1.5rem}
+.proto-row h3{font-size:1.25rem}
+.proto-row .obj{color:var(--muted);font-size:.95rem}
+.proto-row .ex{font-size:.85rem;color:var(--muted)}
+.proto-row .ex b{color:var(--text);font-weight:600}
+@media (max-width:760px){.proto-row{grid-template-columns:auto minmax(0,1fr)}.proto-row .obj,.proto-row .go{grid-column:1/-1}}
+.posters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+@media (max-width:640px){.posters{grid-template-columns:1fr}}
+.posters button{border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;background:var(--surface);cursor:zoom-in;box-shadow:var(--shadow)}
+.posters img{display:block;width:100%;height:auto}
+.posters figcaption{font-size:.85rem;color:var(--muted);padding:10px 12px;text-align:left}
+
+/* library */
+.filters{display:grid;gap:12px;margin-bottom:22px}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-row .label{margin-right:4px}
+.fchip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.87rem;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.fchip[aria-pressed="true"]{border-color:var(--k,var(--ink));background:var(--kb,var(--tint));color:var(--k,var(--ink))}
+.search{flex:1;min-width:0;max-width:340px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 12px;font:inherit}
+.toggle{display:inline-flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--ink)}
+.count{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease;position:relative}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.tile img,.tile .ph{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--tint)}
+.ph{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;background:repeating-linear-gradient(135deg,var(--kb),var(--kb) 10px,var(--surface) 10px,var(--surface) 20px)!important;color:var(--k);font-weight:700;font-size:.85rem}
+.ph .big{font-family:var(--display);font-size:1.2rem;color:var(--ink);font-weight:500}
+.tile .meta{padding:10px 12px 12px;display:grid;gap:4px}
+.tile .nm{font-weight:700;font-size:.92rem;line-height:1.25;color:var(--text)}
+.tile .st{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)}
+.tile .st .letter{font-size:.7rem}
+.fav-dot{position:absolute;top:8px;right:8px;background:var(--surface);color:var(--c);border-radius:999px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:.95rem}
+.badge-draft{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a1);background:var(--a1-bg);border:1px dashed var(--a1);border-radius:6px;padding:2px 7px}
+.note{border:1.5px dashed var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:.92rem;margin-top:26px;display:grid;gap:6px}
+.note b{color:var(--text)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);display:grid;gap:10px;justify-items:center}
+
+/* my strategies */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.favlist{display:grid;gap:12px}
+.favitem{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.favitem img,.favitem .ph{width:64px;aspect-ratio:2/3;border-radius:8px;object-fit:cover}
+.favitem .ph{font-size:.6rem;padding:4px}
+.favitem h3{font-size:1.05rem}
+.favitem textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:.9rem;background:var(--bg);color:var(--text);resize:vertical;min-height:40px}
+.favitem .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.linkbtn{background:none;border:none;padding:0;color:var(--accent);font-weight:700;cursor:pointer;font-size:.88rem}
+.linkbtn.muted{color:var(--muted)}
+.hist{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.hist ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:360px;overflow:auto}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:.88rem;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.hist time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700;background:var(--tint);color:var(--ink)}
+.privacy{font-size:.82rem;color:var(--muted)}
+
+/* therapist form */
+.form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;color:var(--ink);font-family:var(--display);font-size:1.05rem;font-weight:500}
+.field textarea,.field select,.field input{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--text);width:100%}
+.field textarea{min-height:58px;resize:vertical}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{font-size:.88rem;color:var(--l);font-weight:600}
+.copybox{width:100%;min-height:160px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:.88rem;background:var(--bg);color:var(--text)}
+.howto{display:grid;gap:12px;counter-reset:s;list-style:none;margin:0;padding:0}
+.howto li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.howto li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
+.howto b{display:block}
+.howto span{color:var(--muted);font-size:.93rem}
+
+/* sheets */
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.sheet .top{display:flex;gap:10px;align-items:center}
+.sheet h3{font-size:1.05rem}
+.sheet .soon{font-size:.85rem;color:var(--muted)}
+.sheet .desc{font-size:.9rem;color:var(--muted)}
+.sheet .acts{display:flex;flex-wrap:wrap;gap:8px}
+.sheet .acts .btn{padding:9px 14px;font-size:.88rem}
+.sheet-all{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.sheet .slot{border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center;font-size:.85rem;color:var(--muted)}
+
+/* order + footer */
+.order{background:var(--ink);color:var(--btn-text);border-radius:20px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.order h2{color:var(--btn-text)}
+.order p{opacity:.85;margin-top:6px}
+.order .price{font-family:var(--display);font-size:2rem;white-space:nowrap}
+.order code{background:rgba(255,255,255,.14);border-radius:6px;padding:2px 8px;font-size:.9rem}
+@media (max-width:640px){.order{grid-template-columns:1fr}}
+footer{padding-block:32px 48px;color:var(--muted);font-size:.85rem;text-align:center;display:grid;gap:6px}
+
+/* ---------- overlay / sheet ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(18,12,34,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.ov[hidden]{display:none!important}
+.panel{background:var(--surface);color:var(--text);border-radius:22px;width:100%;max-width:760px;max-height:calc(100% - 8px);overflow-y:auto;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);position:relative}
+.panel-head{position:sticky;top:0;z-index:2;background:var(--surface);display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel-head .ttl{flex:1;min-width:0;font-weight:700;color:var(--ink);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{width:36px;height:36px;border-radius:50%;border:none;background:var(--tint);color:var(--ink);cursor:pointer;font-size:1.2rem;flex:none}
+.panel-body{padding:22px}
+@media (max-width:560px){.ov{padding:0;align-items:stretch}.panel{border-radius:0;max-height:100%;height:100%;max-width:none}.panel-body{padding:18px 16px 32px}}
+.pathbar{display:flex;gap:6px}
+.pathbar span{font-weight:700;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--muted)}
+.pathbar span.on{background:var(--k);color:var(--surface)}
+.pathbar span.done{background:var(--kb);color:var(--k)}
+
+.screen{display:grid;gap:18px}
+.screen h2{font-size:clamp(1.5rem,4vw,2rem)}
+.screen .sub{color:var(--muted)}
+.intensity{display:grid;gap:8px}
+.intensity input[type=range]{width:100%;accent-color:var(--ink)}
+.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.suggest{display:grid;gap:12px}
+.sg{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--bg)}
+.sg img,.sg .ph{width:86px;aspect-ratio:2/3;object-fit:cover;border-radius:10px}
+.sg .ph{font-size:.62rem;padding:6px}
+.sg h3{font-size:1.15rem}
+.sg .why{color:var(--muted);font-size:.92rem;margin-top:4px}
+.sg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sg .acts .btn{padding:8px 14px;font-size:.9rem}
+.stage-intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--kb);border-radius:16px;padding:16px}
+.stage-intro .letter{font-size:2rem;background:var(--surface)}
+.stage-intro h2{color:var(--k)}
+.stage-intro p{color:var(--text)}
+
+.card-view{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:620px){.card-view{grid-template-columns:1fr}.card-view .cv-img{max-width:230px;margin-inline:auto;width:100%}}
+.cv-img button{border:none;padding:0;background:none;cursor:zoom-in;width:100%}
+.cv-img img,.cv-img .ph{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;box-shadow:var(--shadow);display:block}
+.cv-body{display:grid;gap:12px;min-width:0}
+.cv-body h2{font-size:1.7rem}
+.cv-body .kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.phr{display:grid;gap:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:.96rem}
+.steps li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--kb);color:var(--k);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.menu-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu-list li{background:var(--tint);border-radius:10px;padding:8px 10px;font-size:.9rem}
+@media (max-width:420px){.menu-list{grid-template-columns:1fr}}
+.foot-phrase{font-family:var(--display);font-style:italic;color:var(--ink);font-size:1.1rem;border-top:1px solid var(--line);padding-top:12px}
+.meta-box{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.meta-box b{color:var(--ink)}
+.meta-box.warn{background:var(--a1-bg)}
+.cv-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* guided step */
+.guide{display:grid;gap:22px;text-align:center;justify-items:center;padding-block:10px}
+.guide .mini{width:110px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:var(--shadow)}
+.guide .progress{display:flex;gap:6px;justify-content:center}
+.guide .progress i{width:28px;height:5px;border-radius:5px;background:var(--line)}
+.guide .progress i.on{background:var(--k)}
+.guide .stepnum{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--k);font-weight:700}
+.guide .steptext{font-family:var(--display);font-size:clamp(1.35rem,4.2vw,1.9rem);color:var(--ink);max-width:28ch;line-height:1.3}
+.guide .nav-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.guide .quiet{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.timer{font-family:var(--display);font-size:2.4rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.breathe{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--kb),transparent 70%);border:2px solid var(--k);animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.72)}50%{transform:scale(1)}}
+.final-q{width:100%;max-width:520px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--bg);color:var(--text);min-height:80px}
+.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}
+@media (max-width:420px){.outcomes{grid-template-columns:1fr}}
+.outcomes .chip{border-radius:14px;padding:14px;text-align:center}
+.validate{background:var(--tint);border-radius:14px;padding:14px 16px;max-width:520px;color:var(--text);text-align:left}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
+@media (max-width:460px){.next-grid{grid-template-columns:1fr}}
+.next-grid .btn{padding:14px}
+
+/* safety */
+.safety{display:grid;gap:14px}
+.safety .lines{display:grid;gap:10px}
+.line-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.line-item .num{font-family:var(--display);font-size:1.8rem;color:var(--danger);font-variant-numeric:tabular-nums;min-width:2.4em}
+.line-item b{display:block}
+.line-item span{color:var(--muted);font-size:.88rem}
+.alert{background:var(--danger-bg);border-radius:14px;padding:16px;color:var(--text)}
+.alert h2{color:var(--danger);font-size:1.5rem;margin-bottom:6px}
+
+.zoom{position:fixed;inset:0;z-index:70;background:rgba(10,6,20,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.zoom img{max-height:100%;max-width:100%;border-radius:12px}
+.zoom[hidden]{display:none!important}
+
+html:not(.calma-in) body > nav,
+html:not(.calma-in) body > header,
+html:not(.calma-in) body > main,
+html:not(.calma-in) body > footer,
+html:not(.calma-in) body > .ov,
+html:not(.calma-in) body > .zoom{display:none!important}
+html.calma-in #authView{display:none!important}
+.sair-btn{white-space:nowrap;border:1.5px solid var(--line);color:var(--muted);background:transparent;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.85rem;cursor:pointer}
+.sair-btn:hover{color:var(--ink);background:var(--tint)}
+.authview{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:
+  radial-gradient(520px 320px at 8% 0%,var(--c-bg),transparent 70%),
+  radial-gradient(520px 360px at 92% 10%,var(--m-bg),transparent 70%),var(--bg)}
+.authbox{width:min(440px,100%);display:grid;gap:16px}
+.authbox h1{font-size:clamp(2rem,6vw,2.6rem);line-height:1}
+.authcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:grid;gap:12px}
+.authcard h2{font-size:1.35rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);padding:4px;border-radius:12px}
+.seg .tab{border:0;background:transparent;border-radius:9px;padding:8px 10px;font-weight:700;cursor:pointer;color:var(--muted)}
+.seg .tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(58,46,120,.12)}
+.field{display:grid;gap:6px;font-weight:600;color:var(--ink)}
+.field small{font-weight:500;color:var(--muted)}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text)}
+.authcard .note{color:var(--muted);font-size:.92rem}
+.msg.err{background:var(--danger-bg);color:var(--danger);border-radius:12px;padding:10px 12px;font-weight:600}
+.termsbox{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--tint);border:1px solid var(--line);font-size:.95rem}
+.termsbox ul{margin:0;padding-left:18px;display:grid;gap:6px}
+</style>
+
+<div class="authview" id="authView">
+  <div class="authbox">
+    <div>
+      <span class="label">Editora ASA · Aprendizagem SocioAfetiva</span>
+      <h1>Baralho da Calma</h1>
+      <div class="calma-word" aria-label="CALMA"><span>C</span><span>A</span><span>L</span><span>M</span><span>A</span></div>
+      <p class="lede">Entre com sua conta para abrir o baralho. Favoritos, histórico e o registro da sessão ficam salvos nela.</p>
+    </div>
+    <div class="authcard" id="authFormBox">
+      <div class="seg" role="tablist" aria-label="Entrar ou criar conta">
+        <button type="button" class="tab" id="authTabLogin" data-auth="login" aria-selected="true">Entrar</button>
+        <button type="button" class="tab" id="authTabReg" data-auth="register" aria-selected="false">Criar conta</button>
+      </div>
+      <h2 id="authTitle">Entrar</h2>
+      <p class="note" id="authLede">E-mail e senha do terapeuta.</p>
+      <form id="authForm" novalidate>
+        <label class="field" id="authNameWrap" hidden><b>Seu nome</b><input class="inp" type="text" id="authName" autocomplete="name" maxlength="120" placeholder="Como quer ser chamado(a)"></label>
+        <label class="field"><b>E-mail</b><input class="inp" type="email" id="authEmail" autocomplete="username" required placeholder="voce@exemplo.com"></label>
+        <label class="field"><b>Senha</b><input class="inp" type="password" id="authPass" autocomplete="current-password" required placeholder="Senha"><small id="authPassHint" hidden>Use pelo menos 8 caracteres.</small></label>
+        <div class="msg err" id="authErr" role="alert" hidden></div>
+        <div class="actions"><button class="btn btn-primary" type="submit" id="authSubmit">Entrar</button></div>
+      </form>
+    </div>
+    <div class="authcard" id="termsBox" hidden>
+      <h2>Termos de uso</h2>
+      <div class="termsbox">
+        <ul>
+          <li>O Baralho da Calma apoia a terapia e não substitui avaliação nem atendimento profissional.</li>
+          <li>Favoritos, histórico e o registro da sessão ficam na sua conta e só aparecem depois do login.</li>
+          <li>Evite anotar dados que identifiquem o paciente além do necessário ao sigilo e à LGPD.</li>
+        </ul>
+      </div>
+      <div class="msg err" id="termsErr" role="alert" hidden></div>
+      <label class="field" style="grid-template-columns:auto 1fr;align-items:center"><input type="checkbox" id="termsChk"> Li e aceito os termos.</label>
+      <div class="actions"><button class="btn btn-primary" type="button" id="termsBtn" disabled>Aceitar e continuar</button></div>
+    </div>
+    <p class="note">Recurso psicoeducativo de apoio. © Editora ASA</p>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Baralho da Calma</a>
+    <div class="nav-links">
+      <a href="#protocolo">Protocolo</a>
+      <a href="#cartas">Cartas</a>
+      <a href="#minhas">Minhas estratégias</a>
+      <a href="#terapeuta">Com terapeuta</a>
+      <a href="#folhas">Folhas de atividades</a>
+    </div>
+    <button class="help-btn" type="button" id="navHelp">Ajuda agora</button>
+    <button class="sair-btn" type="button" id="btnSair">Sair</button>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">Editora ASA · Aprendizagem SocioAfetiva</span>
+      <h1>Baralho da Calma</h1>
+      <div class="calma-word" aria-label="CALMA"><span>C</span><span>A</span><span>L</span><span>M</span><span>A</span></div>
+      <p class="lede">Um caminho para se sentir mais seguro(a), flexível e preparado(a) para o que vier. Calma aqui não é obrigação de parar de sentir: é mais espaço para perceber e escolher o próximo passo.</p>
+
+      <div class="checkin" aria-labelledby="ck-title">
+        <h2 id="ck-title">Como você está agora?</h2>
+        <div class="chips" id="homeFeel" role="group" aria-label="Como você está agora"></div>
+        <div class="entry">
+          <button class="btn btn-primary btn-stack" type="button" id="goPath">Fazer o caminho CALMA<small>C → A → L → M → A, no seu ritmo</small></button>
+          <button class="btn btn-line btn-stack" type="button" id="goNow">Preciso de algo agora<small>1 a 3 cartas para escolher</small></button>
+        </div>
+        <p class="orient"><span aria-hidden="true">♡</span><span><b>Você pode seguir este protocolo na ordem ou escolher a(s) carta(s) que mais te ajudam no momento.</b></span></p>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="fan">
+        <img loading=lazy decoding=async src="img/pes_no_chao.jpg" alt="">
+        <img loading=lazy decoding=async src="img/respiracao_da_montanha.jpg" alt="">
+        <img loading=lazy decoding=async src="img/capa.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="protocolo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">O protocolo</span>
+      <h2>Cinco direções, uma de cada vez</h2>
+      <p>Cada letra reúne cartas com a mesma função. Toque numa etapa para ver as cartas dela.</p>
+    </div>
+    <div class="proto" id="proto"></div>
+    <div class="posters">
+      <button type="button" data-zoom="img/protocolo_caminho.jpg"><img src="img/protocolo_caminho.jpg" alt="Infográfico: Protocolo CALMA — um caminho para se sentir mais seguro(a)" loading="lazy"><figcaption>Protocolo CALMA · um caminho para se sentir mais seguro(a). Toque para ampliar.</figcaption></button>
+      <button type="button" data-zoom="img/protocolo_guia.jpg"><img src="img/protocolo_guia.jpg" alt="Infográfico: Protocolo CALMA — um guia para usar as cartas" loading="lazy"><figcaption>Protocolo CALMA · um guia para usar as cartas. Toque para ampliar.</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<section id="cartas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Biblioteca</span>
+      <h2>As cartas</h2>
+      <p>Cada carta é uma pequena prática guiada. Abra para ver o passo a passo, praticar com o app ou guardar nas suas estratégias.</p>
+    </div>
+    <div class="filters">
+      <div class="filter-row" id="fStage" role="group" aria-label="Filtrar por etapa"></div>
+      <div class="filter-row" id="fTag" role="group" aria-label="Filtrar por momento"></div>
+      <div class="filter-row">
+        <input class="search" id="fQ" type="search" placeholder="Buscar carta" aria-label="Buscar carta">
+        <label class="toggle"><input type="checkbox" id="fNoBreath"> Sem foco na respiração</label>
+        <label class="toggle"><input type="checkbox" id="fFav"> Só minhas favoritas</label>
+        <span class="count" id="fCount"></span>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="note">
+      <b>Nota editorial</b>
+      <span>Os textos são os das cartas oficiais. A distribuição das cartas nas etapas C·A·L·M·A e as tags de sugestão são uma proposta para conferir na planilha-mestre. A etapa <b>A · Aja com consciência</b> ainda não tem cartas ilustradas: "O que está no meu controle?" e "Meu próximo pequeno passo" aparecem como rascunho. Em Separar Grãos, Garrafa da Calma, Pessoas de Segurança e Meu Círculo de Segurança, o passo a passo foi organizado a partir do texto da carta.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="minhas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Área pessoal</span>
+      <h2>Minhas estratégias CALMA</h2>
+      <p>As cartas que costumam te ajudar, com uma anotação sua. Nenhuma estratégia fica marcada para sempre como boa ou ruim: você pode tirar, voltar a colocar e mudar a nota quando quiser.</p>
+    </div>
+    <div class="two">
+      <div class="favlist" id="favList"></div>
+      <div class="hist">
+        <h3>Histórico breve</h3>
+        <p class="privacy">Só o que você escolher anotar depois de uma prática. Fica apenas neste aparelho.</p>
+        <ol id="histList"></ol>
+        <div><button class="linkbtn muted" type="button" id="clearHist">Apagar histórico</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="terapeuta">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Modo terapeuta + paciente</span>
+      <h2>Usar com meu terapeuta</h2>
+      <p>Para preencher juntos no fim de uma prática, na sessão ou entre sessões. O registro fica só neste aparelho até você copiar.</p>
+    </div>
+    <div class="two">
+      <form class="form" id="regForm" autocomplete="off">
+        <div class="field"><label for="r-carta">Carta(s) que usamos</label><select id="r-carta"></select></div>
+        <div class="field"><label for="r-1">Hoje percebi…</label><textarea id="r-1"></textarea></div>
+        <div class="field"><label for="r-2">Meu corpo estava…</label><textarea id="r-2"></textarea></div>
+        <div class="field"><label for="r-3">Experimentei…</label><textarea id="r-3"></textarea></div>
+        <div class="field"><label for="r-4">Depois percebi…</label><textarea id="r-4"></textarea></div>
+        <div class="field"><label for="r-5">Quero lembrar deste recurso…</label><textarea id="r-5"></textarea></div>
+        <div class="field"><label for="r-6">Meu próximo pequeno passo…</label><textarea id="r-6"></textarea></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Copiar registro</button>
+          <button class="btn btn-soft" type="button" id="regClear">Limpar</button>
+          <span class="status" id="regStatus" role="status"></span>
+        </div>
+        <textarea class="copybox" id="regCopy" hidden readonly aria-label="Registro para copiar"></textarea>
+      </form>
+      <div>
+        <ol class="howto">
+          <li><div><b>Escolham a carta juntos</b><span>Pelo caminho CALMA ou direto na biblioteca.</span></div></li>
+          <li><div><b>Experimentem na sessão</b><span>A condução guiada vai um passo por vez, com pausa e saída a qualquer momento.</span></div></li>
+          <li><div><b>Conversem sobre o que foi percebido</b><span>O que mudou, o que ficou igual, o que atrapalhou. Tudo é informação.</span></div></li>
+          <li><div><b>Combinem o próximo pequeno passo</b><span>Um passo possível até a próxima sessão. A carta pode ir para "Minhas estratégias".</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="folhas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Material complementar</span>
+      <h2>Folhas de atividades</h2>
+      <p>Oito fichas que acompanham as cartas. No consultório, imprima. No atendimento online, abra a versão para preencher na tela: dá para digitar, marcar e salvar para a próxima sessão.</p>
+    </div>
+    <div class="sheet-all"><a class="btn btn-primary" href="folhas/todas-tela.pdf" target="_blank" rel="noopener">Todas · preencher na tela</a><a class="btn btn-line" href="folhas/todas-imprimir.pdf" target="_blank" rel="noopener">Todas · imprimir</a></div>
+    <div class="sheets" id="sheets"></div>
+    <p class="privacy" style="margin-top:14px">Para preencher na tela, abra o PDF no navegador, no Adobe Reader ou no app Arquivos e salve depois de preencher. O visualizador de alguns apps de mensagem não deixa digitar.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="order">
+      <div>
+        <h2>O baralho físico</h2>
+        <p>Baralho da Calma impresso, da Editora ASA. Pedidos pelo WhatsApp: <code>[inserir número]</code></p>
+      </div>
+      <div class="price">R$ 100 <small style="font-size:1rem">+ frete</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Baralho da Calma · Editora ASA — Aprendizagem SocioAfetiva</span>
+  <span>Recurso psicoeducativo de apoio. Não substitui avaliação, psicoterapia ou atendimento profissional.</span>
+  <span><button class="linkbtn" type="button" id="footHelp">Ajuda, privacidade e situações de risco</button></span>
+</footer>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="pathbar" id="pathbar"></div>
+      <span class="ttl" id="ovTitle"></span>
+      <button class="x" type="button" id="ovClose" aria-label="Fechar">×</button>
+    </div>
+    <div class="panel-body" id="ovBody"></div>
+  </div>
+</div>
+<div class="zoom" id="zoom" hidden><img loading=lazy decoding=async alt="" id="zoomImg"></div>
+
+<script src="cards_data.js"></script>
+<script src="api.js"></script>
+<script>
+window.bootCalma=function(){
+"use strict";
+var CARDS = window.CALMA_CARDS || [];
+var FOLHAS = window.CALMA_FOLHAS || [];
+var byId = {}; CARDS.forEach(function(c){ byId[c.id]=c; });
+
+var STAGES = [
+  {k:"C", L:"C", dir:"Conecte-se com o corpo", obj:"Perceba o que está acontecendo dentro e fora de você. Volte para o momento presente.", why:"Pode ajudar a voltar para o corpo e para o agora."},
+  {k:"A1",L:"A", dir:"Acolha o que aparece", obj:"Perceba e nomeie seus pensamentos, emoções e sensações. Tudo o que você sente pode estar aqui, sem precisar lutar contra.", why:"Ajuda a perceber e nomear o que aparece, sem brigar com isso."},
+  {k:"L", L:"L", dir:"Leve o corpo à calma", obj:"Use a respiração, o movimento e o relaxamento para ajudar seu corpo a se acalmar.", why:"Usa respiração, movimento ou relaxamento para o corpo desacelerar."},
+  {k:"M", L:"M", dir:"Mobilize seus recursos", obj:"Lembre-se do que pode te ajudar. Você não está sozinho(a): existem pessoas, lugares e estratégias que são suas aliadas.", why:"Lembra pessoas, lugares e recursos que podem ser aliados."},
+  {k:"A2",L:"A", dir:"Aja com consciência", obj:"Escolha, com calma, o que fazer agora. Perceba o que está ao seu alcance e dê o próximo pequeno passo.", why:"Ajuda a escolher o que está ao seu alcance agora."}
+];
+var stageOf = {}; STAGES.forEach(function(s,i){ s.i=i; stageOf[s.k]=s; });
+
+var FEELINGS = [
+  {k:"acalmar",   t:"Quero me acalmar",               order:["L","C","M","A1"]},
+  {k:"agitacao",  t:"Estou muito agitado(a)",         order:["C","L","A1","M"]},
+  {k:"preocupacao",t:"Estou preocupado(a)",           order:["A1","C","M","A2"]},
+  {k:"raiva",     t:"Estou com raiva",                order:["C","L","A1","A2"]},
+  {k:"tristeza",  t:"Estou triste",                   order:["M","A1","L","A2"]},
+  {k:"desligado", t:"Estou meio desligado(a)",        order:["C","A1","L"]},
+  {k:"naosei",    t:"Não sei bem o que estou sentindo",order:["A1","C","L","M"]}
+];
+var feelBy = {}; FEELINGS.forEach(function(f){ feelBy[f.k]=f; });
+var CHECKOUT = [
+  {k:"igual", t:"Igual"},
+  {k:"diferente", t:"Um pouco diferente"},
+  {k:"melhor", t:"Melhor"},
+  {k:"desconfortavel", t:"Mais desconfortável"}
+];
+var TAGS = [["agitacao","Agitação"],["preocupacao","Preocupação"],["raiva","Raiva"],["tristeza","Tristeza"],["desligado","Desligado(a)"],["pensamentos","Pensamentos"],["movimento","Movimento"],["apoio","Apoio"]];
+
+/* ---------- storage (per-viewer, optional) ---------- */
+var mem = {};
+function load(k,d){ try{ var v=localStorage.getItem("calma:"+k); return v?JSON.parse(v):(mem[k]!==undefined?mem[k]:d);}catch(e){ return mem[k]!==undefined?mem[k]:d; } }
+function save(k,v){ mem[k]=v; try{ localStorage.setItem("calma:"+k, JSON.stringify(v)); }catch(e){} if(window.CalmaApi) CalmaApi.scheduleSync(); }
+var favs = load("favs", []);          // [id]
+var favNotes = load("favNotes", {});  // id -> text
+var hist = load("hist", []);          // [{d,id,antes,depois}]
+var prefs = load("prefs", {noBreath:false});
+
+function isFav(id){ return favs.indexOf(id)>=0; }
+function toggleFav(id){ var i=favs.indexOf(id); if(i>=0) favs.splice(i,1); else favs.unshift(id); save("favs",favs); renderGrid(); renderFavs(); }
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];}); }
+function imgHtml(c, cls){
+  if(c.img) return '<img class="'+(cls||"")+'" src="img/'+c.img+'.jpg" alt="Carta '+esc(c.nome)+'" loading="lazy">';
+  return '<div class="ph '+(cls||"")+' L-'+c.etapa+'"><span class="big">'+esc(c.nome)+'</span><span>Carta em produção</span></div>';
+}
+function letterHtml(k){ var s=stageOf[k]; return '<span class="letter L-'+k+'">'+s.L+'</span>'; }
+
+/* ---------- home check-in ---------- */
+var state = {feel:null, intensity:null, mode:null, stage:0, rejected:[], offset:0, card:null, step:0, variant:false, finalNote:""};
+var homeFeel = document.getElementById("homeFeel");
+function feelChips(container, onPick, withRisk){
+  container.innerHTML = FEELINGS.map(function(f){
+    return '<button type="button" class="chip" data-f="'+f.k+'" aria-pressed="'+(state.feel===f.k)+'">'+esc(f.t)+'</button>';
+  }).join("") + (withRisk?'<button type="button" class="chip risk" data-f="risco">Não estou conseguindo me manter seguro(a)</button>':"");
+  container.querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f=b.getAttribute("data-f");
+      if(f==="risco"){ openSafety(true); return; }
+      state.feel = (state.feel===f?null:f);
+      container.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-f")===state.feel)); });
+      if(onPick) onPick(f);
+    });
+  });
+}
+feelChips(homeFeel, null, true);
+document.getElementById("goPath").addEventListener("click", function(){ startFlow("caminho"); });
+document.getElementById("goNow").addEventListener("click", function(){ startFlow("agora"); });
+
+/* ---------- protocol rows ---------- */
+document.getElementById("proto").innerHTML = STAGES.map(function(s){
+  var list = CARDS.filter(function(c){return c.etapa===s.k;});
+  var ex = list.slice(0,3).map(function(c){return c.nome;}).join(" · ");
+  var official = list.filter(function(c){return !c.rascunho;}).length;
+  return '<div class="proto-row L-'+s.k+'">'+
+    '<span class="letter">'+s.L+'</span>'+
+    '<div><h3>'+esc(s.dir)+'</h3><p class="ex"><b>'+(official?official+' cartas':'em produção')+'</b> · '+esc(ex)+'</p></div>'+
+    '<p class="obj">'+esc(s.obj)+'</p>'+
+    '<div class="go"><button class="btn btn-soft" type="button" data-stage="'+s.k+'">Ver cartas</button></div>'+
+  '</div>';
+}).join("");
+document.querySelectorAll("[data-stage]").forEach(function(b){
+  b.addEventListener("click", function(){ filt.stage=b.getAttribute("data-stage"); renderFilters(); renderGrid(); document.getElementById("cartas").scrollIntoView(); });
+});
+
+/* ---------- library ---------- */
+var filt = {stage:null, tag:null, q:"", noBreath:!!prefs.noBreath, fav:false};
+document.getElementById("fNoBreath").checked = filt.noBreath;
+function renderFilters(){
+  var st = document.getElementById("fStage");
+  st.innerHTML = '<span class="label">Etapa</span><button type="button" class="fchip" data-s="" aria-pressed="'+(!filt.stage)+'">Todas</button>' +
+    STAGES.map(function(s){ return '<button type="button" class="fchip L-'+s.k+'" data-s="'+s.k+'" aria-pressed="'+(filt.stage===s.k)+'"><span class="letter" style="font-size:.7rem">'+s.L+'</span> '+esc(s.dir)+'</button>'; }).join("");
+  st.querySelectorAll(".fchip").forEach(function(b){ b.addEventListener("click", function(){ filt.stage=b.getAttribute("data-s")||null; renderFilters(); renderGrid(); }); });
+  var tg = document.getElementById("fTag");
+  tg.innerHTML = '<span class="label">Momento</span>' + TAGS.map(function(t){ return '<button type="button" class="fchip" data-t="'+t[0]+'" aria-pressed="'+(filt.tag===t[0])+'">'+t[1]+'</button>'; }).join("");
+  tg.querySelectorAll(".fchip").forEach(function(b){ b.addEventListener("click", function(){ var t=b.getAttribute("data-t"); filt.tag=(filt.tag===t?null:t); renderFilters(); renderGrid(); }); });
+}
+function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function renderGrid(){
+  var q = norm(filt.q);
+  var list = CARDS.filter(function(c){
+    if(filt.stage && c.etapa!==filt.stage) return false;
+    if(filt.tag && c.tags.indexOf(filt.tag)<0) return false;
+    if(filt.noBreath && c.respira) return false;
+    if(filt.fav && !isFav(c.id)) return false;
+    if(q && norm([c.nome,c.sub,c.cat,c.frases.join(" "),c.passos.join(" ")].join(" ")).indexOf(q)<0) return false;
+    return true;
+  });
+  document.getElementById("fCount").textContent = list.length + (list.length===1?" carta":" cartas");
+  var g = document.getElementById("grid");
+  if(!list.length){ g.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>Nenhuma carta com esses filtros.</b><button class="btn btn-soft" type="button" id="resetF">Limpar filtros</button></div>';
+    document.getElementById("resetF").addEventListener("click", function(){ filt={stage:null,tag:null,q:"",noBreath:false,fav:false}; document.getElementById("fQ").value=""; document.getElementById("fNoBreath").checked=false; document.getElementById("fFav").checked=false; renderFilters(); renderGrid(); }); return; }
+  g.innerHTML = list.map(function(c){
+    var s = stageOf[c.etapa];
+    return '<button type="button" class="tile L-'+c.etapa+'" data-id="'+c.id+'">'+imgHtml(c)+
+      (isFav(c.id)?'<span class="fav-dot" aria-label="Favorita">♥</span>':'')+
+      '<div class="meta"><span class="nm">'+esc(c.nome)+'</span><span class="st">'+letterHtml(c.etapa)+esc(s.dir)+'</span>'+(c.rascunho?'<span><span class="badge-draft">Rascunho</span></span>':'')+'</div></button>';
+  }).join("");
+  g.querySelectorAll(".tile").forEach(function(t){ t.addEventListener("click", function(){ openCard(byId[t.getAttribute("data-id")]); }); });
+}
+document.getElementById("fQ").addEventListener("input", function(e){ filt.q=e.target.value; renderGrid(); });
+document.getElementById("fNoBreath").addEventListener("change", function(e){ filt.noBreath=e.target.checked; prefs.noBreath=e.target.checked; save("prefs",prefs); renderGrid(); });
+document.getElementById("fFav").addEventListener("change", function(e){ filt.fav=e.target.checked; renderGrid(); });
+
+/* ---------- overlay core ---------- */
+var ov = document.getElementById("ov"), ovBody=document.getElementById("ovBody"), ovTitle=document.getElementById("ovTitle"), pathbar=document.getElementById("pathbar");
+var lastFocus=null, timerId=null;
+function openOv(title){ if(ov.hidden){ lastFocus=document.activeElement; } ov.hidden=false; document.body.style.overflow="hidden"; ovTitle.textContent=title||""; ovBody.parentElement.scrollTop=0; setTimeout(function(){ document.getElementById("ovClose").focus(); },30); }
+function closeOv(){ stopTimer(); ov.hidden=true; document.body.style.overflow=""; pathbar.innerHTML=""; state.mode=null; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+document.getElementById("ovClose").addEventListener("click", closeOv);
+ov.addEventListener("click", function(e){ if(e.target===ov) closeOv(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ if(!zoom.hidden){ zoom.hidden=true; return; } if(!ov.hidden) closeOv(); } });
+function setPath(){
+  if(state.mode!=="caminho"){ pathbar.innerHTML=""; return; }
+  pathbar.innerHTML = STAGES.map(function(s,i){ return '<span class="L-'+s.k+' '+(i===state.stage?"on":(i<state.stage?"done":""))+'" title="'+esc(s.dir)+'">'+s.L+'</span>'; }).join("");
+}
+function render(html, title){ openOv(title); setPath(); ovBody.innerHTML = html; ovBody.parentElement.scrollTop=0; }
+function on(id, fn){ var el=document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+/* zoom */
+var zoom=document.getElementById("zoom"), zoomImg=document.getElementById("zoomImg");
+function openZoom(src,alt){ zoomImg.src=src; zoomImg.alt=alt||""; zoom.hidden=false; }
+zoom.addEventListener("click", function(){ zoom.hidden=true; });
+document.querySelectorAll("[data-zoom]").forEach(function(b){ b.addEventListener("click", function(){ openZoom(b.getAttribute("data-zoom"), b.querySelector("img").alt); }); });
+
+/* ---------- card detail ---------- */
+function stepsHtml(c){
+  if(c.menu) return '<ul class="menu-list">'+c.passos.map(function(p){ var parts=p.split(": "); return '<li><b>'+esc(parts[0])+'</b>'+(parts[1]?' · '+esc(parts[1]):"")+'</li>'; }).join("")+'</ul>';
+  return '<ol class="steps L-'+c.etapa+'">'+c.passos.map(function(p){return '<li><span>'+esc(p)+'</span></li>';}).join("")+'</ol>';
+}
+function openCard(c, fromFlow){
+  var s=stageOf[c.etapa];
+  var html = '<div class="card-view L-'+c.etapa+'">'+
+    '<div class="cv-img">'+(c.img?'<button type="button" id="cvZoom" aria-label="Ampliar carta">'+imgHtml(c)+'</button>':imgHtml(c))+'</div>'+
+    '<div class="cv-body">'+
+      '<div class="kick">'+letterHtml(c.etapa)+'<span class="label">'+esc(s.dir)+' · '+esc(c.cat)+'</span>'+(c.rascunho?'<span class="badge-draft">Rascunho · não é carta oficial</span>':'')+'</div>'+
+      '<h2>'+esc(c.nome)+'</h2>'+
+      '<div class="phr">'+c.frases.map(function(f,i){ return i===0?'<p class="hand">'+esc(f)+'</p>':'<p style="color:var(--muted);font-size:.95rem">'+esc(f)+'</p>'; }).join("")+'</div>'+
+      '<span class="label">Como fazer</span>'+stepsHtml(c)+
+      (c.variante?'<div class="meta-box"><b>'+esc(c.variante.titulo)+'</b><ol style="margin:6px 0 0;padding-left:18px">'+c.variante.passos.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ol></div>':'')+
+      (c.material?'<div class="meta-box"><b>Material:</b> '+esc(c.material)+'</div>':'')+
+      (c.cuidados?'<div class="meta-box warn"><b>Cuidado:</b> '+esc(c.cuidados)+'</div>':'')+
+      (c.passosAdaptados?'<p class="privacy">Passo a passo organizado a partir do texto da carta.</p>':'')+
+      '<p class="foot-phrase">'+esc(c.rodape)+'</p>'+
+      '<div class="cv-actions">'+
+        '<button class="btn btn-primary" type="button" id="cvPractice">Praticar agora</button>'+
+        '<button class="btn btn-line" type="button" id="cvFav">'+(isFav(c.id)?"♥ Nas minhas estratégias":"♡ Guardar nas minhas estratégias")+'</button>'+
+        (fromFlow?'<button class="btn btn-soft" type="button" id="cvBack">Voltar às sugestões</button>':'')+
+      '</div>'+
+    '</div></div>';
+  if(!fromFlow){ state.mode="carta"; }
+  render(html, c.nome);
+  on("cvZoom", function(){ openZoom("img/"+c.img+".jpg", c.nome); });
+  on("cvPractice", function(){ startPractice(c); });
+  on("cvFav", function(){ toggleFav(c.id); document.getElementById("cvFav").textContent = isFav(c.id)?"♥ Nas minhas estratégias":"♡ Guardar nas minhas estratégias"; });
+  on("cvBack", function(){ state.mode==="caminho"?showStage():showSuggestions(); });
+}
+
+/* ---------- flows ---------- */
+function startFlow(mode){
+  state.mode=mode; state.stage=0; state.rejected=[]; state.offset=0; state.intensity=null;
+  showCheckin();
+}
+function showCheckin(){
+  var html = '<div class="screen">'+
+    '<div><span class="label">'+(state.mode==="caminho"?"Caminho CALMA":"Preciso de algo agora")+'</span><h2>Como você está agora?</h2><p class="sub">Não precisa ser exato. Escolha o que chega mais perto.</p></div>'+
+    '<div class="chips" id="ckFeel"></div>'+
+    '<div class="intensity"><label for="ckInt" class="label">Intensidade (opcional)</label><input type="range" id="ckInt" min="0" max="10" step="1" value="'+(state.intensity==null?5:state.intensity)+'"><div class="scale"><span>0 · quase nada</span><span id="ckIntV">'+(state.intensity==null?"sem marcar":state.intensity)+'</span><span>10 · muito forte</span></div></div>'+
+    '<label class="toggle"><input type="checkbox" id="ckNoBreath" '+(prefs.noBreath?"checked":"")+'> Prestar atenção na respiração costuma me deixar mais desconfortável</label>'+
+    '<div class="cv-actions"><button class="btn btn-primary" type="button" id="ckGo">'+(state.mode==="caminho"?"Começar pelo C":"Ver sugestões")+'</button><button class="btn btn-soft" type="button" id="ckSkip">Pular esta pergunta</button></div>'+
+  '</div>';
+  render(html, state.mode==="caminho"?"Caminho CALMA":"Preciso de algo agora");
+  feelChips(document.getElementById("ckFeel"), null, true);
+  var r=document.getElementById("ckInt");
+  r.addEventListener("input", function(){ state.intensity=+r.value; document.getElementById("ckIntV").textContent=r.value; });
+  document.getElementById("ckNoBreath").addEventListener("change", function(e){ prefs.noBreath=e.target.checked; save("prefs",prefs); });
+  var go=function(){ syncHome(); state.mode==="caminho"?showStage():showSuggestions(); };
+  on("ckGo", go); on("ckSkip", function(){ state.feel=null; state.intensity=null; go(); });
+}
+function syncHome(){ homeFeel.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-f")===state.feel)); }); }
+
+function score(c){
+  var s=0, f=state.feel?feelBy[state.feel]:null;
+  if(isFav(c.id)) s+=4;
+  if(f){ if(c.tags.indexOf(f.k)>=0) s+=3; var oi=f.order.indexOf(c.etapa); if(oi>=0) s+=(4-oi)*0.8; }
+  else { if(c.etapa==="C"||c.etapa==="L") s+=1; }
+  if(c.rascunho) s-=2;
+  var n=hist.filter(function(h){return h.id===c.id && (h.depois==="melhor"||h.depois==="diferente");}).length; s+=Math.min(n,3)*0.7;
+  var bad=hist.filter(function(h){return h.id===c.id && h.depois==="desconfortavel";}).length; s-=bad*1.2;
+  return s;
+}
+function pool(stageKey){
+  return CARDS.filter(function(c){
+    if(stageKey && c.etapa!==stageKey) return false;
+    if(state.rejected.indexOf(c.id)>=0) return false;
+    if(prefs.noBreath && c.respira) return false;
+    return true;
+  }).sort(function(a,b){ return score(b)-score(a) || a.id.localeCompare(b.id); });
+}
+function pickDiverse(list, n){
+  var out=[], seen={};
+  list.forEach(function(c){ if(out.length<n && !seen[c.etapa]){ out.push(c); seen[c.etapa]=1; } });
+  list.forEach(function(c){ if(out.length<n && out.indexOf(c)<0) out.push(c); });
+  return out;
+}
+function whyFor(c){
+  var s=stageOf[c.etapa];
+  if(isFav(c.id)) return "Está nas suas estratégias. "+s.why;
+  return s.why;
+}
+function sgHtml(c){
+  return '<div class="sg L-'+c.etapa+'">'+imgHtml(c)+'<div><div class="kick" style="display:flex;gap:8px;align-items:center">'+letterHtml(c.etapa)+'<span class="label">'+esc(stageOf[c.etapa].dir)+'</span></div>'+
+    '<h3 style="margin-top:6px">'+esc(c.nome)+'</h3><p class="why">'+esc(whyFor(c))+'</p>'+
+    '<div class="acts"><button class="btn btn-primary" type="button" data-try="'+c.id+'">Experimentar</button><button class="btn btn-soft" type="button" data-see="'+c.id+'">Ver a carta</button><button class="btn btn-soft" type="button" data-no="'+c.id+'">Não quero esta</button></div></div></div>';
+}
+function wireSg(after){
+  ovBody.querySelectorAll("[data-try]").forEach(function(b){ b.addEventListener("click", function(){ startPractice(byId[b.getAttribute("data-try")]); }); });
+  ovBody.querySelectorAll("[data-see]").forEach(function(b){ b.addEventListener("click", function(){ openCard(byId[b.getAttribute("data-see")], true); }); });
+  ovBody.querySelectorAll("[data-no]").forEach(function(b){ b.addEventListener("click", function(){ state.rejected.push(b.getAttribute("data-no")); after(); }); });
+}
+function showSuggestions(){
+  state.mode="agora";
+  var list=pool(null), n=3;
+  if(state.offset>=list.length) state.offset=0;
+  var rotated=list.slice(state.offset).concat(list.slice(0,state.offset));
+  var pick=pickDiverse(rotated, n);
+  var f=state.feel?feelBy[state.feel]:null;
+  var html='<div class="screen"><div><span class="label">Preciso de algo agora</span><h2>Qual dessas parece mais possível agora?</h2><p class="sub">'+(f?esc(f.t)+". ":"")+'São só sugestões: você pode trocar ou recusar.</p></div>'+
+    '<div class="suggest">'+(pick.length?pick.map(sgHtml).join(""):'<div class="empty">Você já recusou todas as sugestões. Tudo bem. <button class="btn btn-soft" type="button" id="sgReset">Mostrar de novo</button></div>')+'</div>'+
+    '<div class="cv-actions"><button class="btn btn-line" type="button" id="sgMore">Mostrar outras</button><button class="btn btn-soft" type="button" id="sgBack">Mudar como estou</button><button class="btn btn-soft" type="button" id="sgPath">Fazer o caminho CALMA</button></div></div>';
+  render(html,"Preciso de algo agora");
+  wireSg(showSuggestions);
+  on("sgMore", function(){ state.offset+=n; showSuggestions(); });
+  on("sgBack", showCheckin);
+  on("sgReset", function(){ state.rejected=[]; showSuggestions(); });
+  on("sgPath", function(){ state.mode="caminho"; state.stage=0; showStage(); });
+}
+function showStage(){
+  state.mode="caminho";
+  var s=STAGES[state.stage];
+  var list=pool(s.k), pick=list.slice(state.offset%Math.max(list.length,1)).concat(list).slice(0,2).filter(function(c,i,a){return a.indexOf(c)===i;});
+  var html='<div class="screen">'+
+    '<div class="stage-intro L-'+s.k+'"><span class="letter">'+s.L+'</span><div><h2>'+esc(s.dir)+'</h2><p>'+esc(s.obj)+'</p></div></div>'+
+    '<p class="sub">Escolha uma carta para experimentar, ou siga para a próxima letra.</p>'+
+    '<div class="suggest">'+(pick.length?pick.map(sgHtml).join(""):'<div class="empty">Sem mais cartas nesta etapa com os filtros atuais.</div>')+'</div>'+
+    '<div class="cv-actions">'+(list.length>2?'<button class="btn btn-line" type="button" id="stMore">Mostrar outras desta etapa</button>':'')+
+      (state.stage<STAGES.length-1?'<button class="btn btn-soft" type="button" id="stSkip">Pular para '+STAGES[state.stage+1].L+' · '+esc(STAGES[state.stage+1].dir)+'</button>':'<button class="btn btn-soft" type="button" id="stEnd">Encerrar o caminho</button>')+
+      (state.stage>0?'<button class="btn btn-soft" type="button" id="stPrev">Voltar para '+STAGES[state.stage-1].L+'</button>':'')+
+    '</div></div>';
+  render(html,"Caminho CALMA · "+s.L+" · "+s.dir);
+  wireSg(showStage);
+  on("stMore", function(){ state.offset+=2; showStage(); });
+  on("stSkip", function(){ state.stage++; state.offset=0; showStage(); });
+  on("stPrev", function(){ state.stage--; state.offset=0; showStage(); });
+  on("stEnd", showEnd);
+}
+
+/* ---------- guided practice ---------- */
+function startPractice(c){ state.card=c; state.step=-1; state.finalNote=""; showStep(); }
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function showStep(){
+  stopTimer();
+  var c=state.card, total=c.passos.length, i=state.step;
+  var head='<div class="progress" aria-hidden="true">'+c.passos.map(function(_,k){return '<i class="'+(k<=i?"on":"")+'"></i>';}).join("")+'<i class="'+(i>=total?"on":"")+'"></i></div>';
+  var html;
+  if(i<0){
+    html='<div class="guide L-'+c.etapa+'">'+(c.img?'<img loading=lazy decoding=async class="mini" src="img/'+c.img+'.jpg" alt="">':'')+
+      '<div><span class="stepnum">'+esc(stageOf[c.etapa].dir)+'</span><h2 style="margin-top:6px">'+esc(c.nome)+'</h2>'+(c.rascunho?'<p style="margin-top:8px"><span class="badge-draft">Rascunho · não é carta oficial</span></p>':'')+'</div>'+
+      '<p class="hand">'+esc(c.frases[0])+'</p>'+
+      (c.material?'<p class="meta-box"><b>Você vai precisar de:</b> '+esc(c.material)+'</p>':'')+
+      (c.cuidados?'<p class="meta-box warn">'+esc(c.cuidados)+'</p>':'')+
+      '<p class="sub" style="color:var(--muted)">Um passo de cada vez. Você pode pausar ou sair quando quiser.</p>'+
+      '<div class="nav-row"><button class="btn btn-primary" type="button" id="gNext">Começar</button></div></div>';
+  } else if(i<total){
+    var txt=c.passos[i], showBreath=c.respira||/respir|inspire|expire/i.test(txt);
+    html='<div class="guide L-'+c.etapa+'">'+head+'<span class="stepnum">Passo '+(i+1)+' de '+total+'</span>'+
+      (showBreath && !prefs.noBreath?'<div class="breathe" aria-hidden="true"></div>':'')+
+      '<p class="steptext">'+esc(txt)+'</p>'+
+      (c.minuto && /1 minuto/.test(txt)?'<div><div class="timer" id="tm" aria-live="polite">1:00</div><button class="btn btn-soft" type="button" id="tmGo">Marcar 1 minuto (opcional)</button></div>':'')+
+      (c.escrever?'<textarea class="final-q" id="gWrite" placeholder="Se quiser, escreva aqui (fica só nesta tela)"></textarea>':'')+
+      '<div class="nav-row"><button class="btn btn-soft" type="button" id="gPrev">Anterior</button><button class="btn btn-primary" type="button" id="gNext">'+(i===total-1?"Terminei":"Próximo")+'</button></div>'+
+      '<div class="quiet"><button class="linkbtn muted" type="button" id="gPause">Pausar</button><button class="linkbtn muted" type="button" id="gExit">Sair da prática</button></div></div>';
+  } else {
+    html='<div class="guide L-'+c.etapa+'">'+head+'<p class="foot-phrase" style="border:none">'+esc(c.rodape)+'</p>'+
+      '<h2>O que você percebe agora?</h2>'+
+      '<textarea class="final-q" id="gFinal" placeholder="Se quiser, escreva uma palavra ou uma frase">'+esc(state.finalNote)+'</textarea>'+
+      '<div class="nav-row"><button class="btn btn-soft" type="button" id="gPrev">Voltar</button><button class="btn btn-primary" type="button" id="gNext">Continuar</button></div></div>';
+  }
+  render(html, c.nome);
+  on("gNext", function(){ var f=document.getElementById("gFinal"); if(f) state.finalNote=f.value; if(state.step>=total) showCheckout(); else { state.step++; showStep(); } });
+  on("gPrev", function(){ state.step--; showStep(); });
+  on("gPause", showPause);
+  on("gExit", function(){ state.mode==="caminho"?showStage():(state.mode==="agora"?showSuggestions():closeOv()); });
+  on("tmGo", function(){ var t=60, el=document.getElementById("tm"), b=document.getElementById("tmGo"); b.disabled=true; b.textContent="Contando…"; stopTimer(); timerId=setInterval(function(){ t--; el.textContent="0:"+(t<10?"0":"")+t; if(t<=0){ stopTimer(); el.textContent="Pronto"; b.textContent="Minuto concluído"; } },1000); });
+}
+function showPause(){
+  stopTimer();
+  render('<div class="guide"><h2>Pausado</h2><p class="sub" style="color:var(--muted)">Fique o tempo que precisar. Continue quando quiser.</p><div class="nav-row"><button class="btn btn-primary" type="button" id="pGo">Continuar</button><button class="btn btn-soft" type="button" id="pOut">Sair da prática</button></div></div>', "Pausa");
+  on("pGo", showStep);
+  on("pOut", function(){ state.mode==="caminho"?showStage():(state.mode==="agora"?showSuggestions():closeOv()); });
+}
+function showCheckout(){
+  var c=state.card;
+  var html='<div class="guide L-'+c.etapa+'"><h2>Como você está agora?</h2>'+
+    '<div class="outcomes" id="coOpts">'+CHECKOUT.map(function(o){return '<button type="button" class="chip" data-o="'+o.k+'">'+o.t+'</button>';}).join("")+'</div>'+
+    '<button class="linkbtn muted" type="button" id="coSkip">Prefiro não responder</button></div>';
+  render(html, c.nome);
+  ovBody.querySelectorAll("[data-o]").forEach(function(b){ b.addEventListener("click", function(){ afterCheckout(b.getAttribute("data-o")); }); });
+  on("coSkip", function(){ afterCheckout(null); });
+}
+function afterCheckout(o){
+  var c=state.card, msg;
+  if(o==="desconfortavel") msg="Nem toda estratégia funciona em todo momento. Podemos experimentar outra?";
+  else if(o==="igual") msg="Tudo bem ficar igual. Às vezes o efeito aparece depois, ou outra carta combina mais com este momento.";
+  else if(o==="diferente") msg="Perceber uma pequena diferença já é informação útil.";
+  else if(o==="melhor") msg="Que bom que ajudou agora. Você pode guardar esta carta nas suas estratégias.";
+  else msg="Tudo bem. Você escolhe o que fazer agora.";
+  var nextStage = state.mode==="caminho" && state.stage<STAGES.length-1 ? STAGES[state.stage+1] : null;
+  var html='<div class="guide L-'+c.etapa+'">'+
+    '<p class="validate">'+esc(msg)+'</p>'+
+    (o==="desconfortavel" && c.respira && !prefs.noBreath?'<label class="toggle" style="max-width:520px;text-align:left"><input type="checkbox" id="coNB"> Respirar com atenção me deixa mais desconfortável. Não sugerir cartas de respiração.</label>':'')+
+    '<h2>E agora?</h2><div class="next-grid">'+
+      (nextStage?'<button class="btn btn-primary L-'+nextStage.k+'" type="button" id="nxStage">Seguir para '+nextStage.L+' · '+esc(nextStage.dir)+'</button>':'')+
+      '<button class="btn btn-line" type="button" id="nxOther">Experimentar outra carta</button>'+
+      '<button class="btn btn-line" type="button" id="nxSupport">Mobilizar apoio</button>'+
+      '<button class="btn btn-line" type="button" id="nxStep">Escolher meu próximo pequeno passo</button>'+
+      '<button class="btn btn-soft" type="button" id="nxEnd">Encerrar</button>'+
+    '</div>'+
+    '<div class="quiet"><button class="linkbtn" type="button" id="nxFav">'+(isFav(c.id)?"♥ Nas minhas estratégias":"♡ Guardar nas minhas estratégias")+'</button>'+
+    '<button class="linkbtn" type="button" id="nxLog">Anotar no meu histórico</button></div></div>';
+  render(html, c.nome);
+  var nb=document.getElementById("coNB"); if(nb) nb.addEventListener("change", function(){ prefs.noBreath=nb.checked; save("prefs",prefs); document.getElementById("fNoBreath").checked=prefs.noBreath; filt.noBreath=prefs.noBreath; renderGrid(); });
+  on("nxStage", function(){ state.stage++; state.offset=0; showStage(); });
+  on("nxOther", function(){ state.rejected.push(c.id); state.mode==="caminho"?showStage():showSuggestions(); });
+  on("nxSupport", function(){ state.mode="caminho"; state.stage=3; state.offset=0; showStage(); });
+  on("nxStep", function(){ state.mode="caminho"; state.stage=4; state.offset=0; showStage(); });
+  on("nxEnd", showEnd);
+  on("nxFav", function(){ toggleFav(c.id); document.getElementById("nxFav").textContent=isFav(c.id)?"♥ Nas minhas estratégias":"♡ Guardar nas minhas estratégias"; });
+  on("nxLog", function(){ hist.unshift({d:new Date().toISOString(), id:c.id, antes:state.feel, depois:o}); hist=hist.slice(0,40); save("hist",hist); renderHist(); var b=document.getElementById("nxLog"); b.textContent="Anotado ✓"; b.disabled=true; });
+}
+function showEnd(){
+  render('<div class="guide"><h2>Até a próxima</h2><p class="sub" style="color:var(--muted);max-width:40ch">Você pode voltar quando quiser. As cartas também funcionam fora da tela: no papel, no corpo, no dia a dia.</p><div class="nav-row"><button class="btn btn-primary" type="button" id="enClose">Fechar</button><button class="btn btn-soft" type="button" id="enReg">Fazer registro com terapeuta</button></div></div>', "Baralho da Calma");
+  on("enClose", closeOv);
+  on("enReg", function(){ var sel=document.getElementById("r-carta"); if(state.card) sel.value=state.card.id; saveDraft(); closeOv(); document.getElementById("terapeuta").scrollIntoView(); });
+}
+
+/* ---------- safety ---------- */
+function openSafety(urgent){
+  state.mode="ajuda";
+  var html='<div class="safety">'+
+    (urgent?'<div class="alert"><h2>Sua segurança vem primeiro</h2><p>Se você corre risco de se machucar, de machucar alguém ou não está conseguindo se manter seguro(a), o protocolo pode esperar. Procure ajuda de uma pessoa agora.</p></div>':'<div><span class="label">Ajuda e privacidade</span><h2>Em situações de risco</h2></div>')+
+    '<p><b>Se você é criança ou adolescente:</b> fale agora com um adulto de confiança (pai, mãe, responsável, professor(a), terapeuta).</p>'+
+    '<div class="lines">'+
+      '<div class="line-item"><span class="num">188</span><div><b>CVV · Centro de Valorização da Vida</b><span>Apoio emocional, 24 horas, ligação gratuita. Também em cvv.org.br</span></div><button class="btn btn-soft" type="button" data-copy="188">Copiar</button></div>'+
+      '<div class="line-item"><span class="num">192</span><div><b>SAMU</b><span>Emergência médica</span></div><button class="btn btn-soft" type="button" data-copy="192">Copiar</button></div>'+
+      '<div class="line-item"><span class="num">190</span><div><b>Polícia Militar</b><span>Quando há perigo imediato</span></div><button class="btn btn-soft" type="button" data-copy="190">Copiar</button></div>'+
+    '</div>'+
+    '<p class="privacy">Números válidos no Brasil. Fora do Brasil, procure o serviço de emergência local.</p>'+
+    '<div class="meta-box"><b>Sobre este app.</b> É um recurso psicoeducativo de apoio. Não faz diagnóstico, não orienta sobre medicação e não substitui avaliação, psicoterapia ou atendimento profissional.</div>'+
+    '<div class="meta-box"><b>Privacidade.</b> O app não tem conta nem envia dados. Favoritas, anotações e histórico ficam só neste aparelho e navegador. Você pode apagar tudo agora. <button class="linkbtn" type="button" id="wipe">Apagar meus dados deste aparelho</button> <span id="wipeOk" class="status"></span></div>'+
+    '<div class="cv-actions"><button class="btn btn-primary" type="button" id="sfClose">Fechar</button></div></div>';
+  render(html, "Ajuda agora");
+  ovBody.querySelectorAll("[data-copy]").forEach(function(b){ b.addEventListener("click", function(){ var v=b.getAttribute("data-copy"); try{ navigator.clipboard.writeText(v).then(function(){ b.textContent="Copiado"; },function(){ b.textContent=v; }); }catch(e){ b.textContent=v; } }); });
+  on("sfClose", closeOv);
+  on("wipe", function(){ favs=[];favNotes={};hist=[];prefs={noBreath:false}; ["favs","favNotes","hist","prefs","reg"].forEach(function(k){ mem[k]=undefined; try{localStorage.removeItem("calma:"+k);}catch(e){} }); renderGrid(); renderFavs(); renderHist(); loadDraft(); document.getElementById("wipeOk").textContent="Apagado."; });
+}
+document.getElementById("navHelp").addEventListener("click", function(){ openSafety(false); });
+document.getElementById("footHelp").addEventListener("click", function(){ openSafety(false); });
+
+/* ---------- my strategies ---------- */
+function renderFavs(){
+  var el=document.getElementById("favList");
+  if(!favs.length){
+    el.innerHTML='<div class="empty"><b>Nenhuma carta guardada ainda.</b><span>Depois de experimentar uma carta, toque em "Guardar nas minhas estratégias". Ela aparece aqui, com espaço para uma anotação sua.</span><a class="btn btn-soft" href="#cartas">Ir para as cartas</a></div>';
+    return;
+  }
+  el.innerHTML=favs.filter(function(id){return byId[id];}).map(function(id){ var c=byId[id];
+    return '<div class="favitem L-'+c.etapa+'">'+imgHtml(c)+'<div style="min-width:0"><div style="display:flex;gap:8px;align-items:center">'+letterHtml(c.etapa)+'<h3>'+esc(c.nome)+'</h3></div>'+
+      '<textarea data-note="'+id+'" aria-label="Anotação sobre '+esc(c.nome)+'" placeholder="Quando costuma ajudar? O que eu percebo?">'+esc(favNotes[id]||"")+'</textarea>'+
+      '<div class="row"><button class="linkbtn" type="button" data-fp="'+id+'">Praticar</button><button class="linkbtn" type="button" data-fo="'+id+'">Ver carta</button><button class="linkbtn muted" type="button" data-fr="'+id+'">Tirar da lista</button></div></div></div>';
+  }).join("");
+  el.querySelectorAll("[data-note]").forEach(function(t){ t.addEventListener("input", function(){ favNotes[t.getAttribute("data-note")]=t.value; save("favNotes",favNotes); }); });
+  el.querySelectorAll("[data-fp]").forEach(function(b){ b.addEventListener("click", function(){ state.mode="carta"; startPractice(byId[b.getAttribute("data-fp")]); }); });
+  el.querySelectorAll("[data-fo]").forEach(function(b){ b.addEventListener("click", function(){ openCard(byId[b.getAttribute("data-fo")]); }); });
+  el.querySelectorAll("[data-fr]").forEach(function(b){ b.addEventListener("click", function(){ toggleFav(b.getAttribute("data-fr")); }); });
+}
+var OUT_LABEL={igual:"igual",diferente:"um pouco diferente",melhor:"melhor",desconfortavel:"mais desconfortável"};
+function renderHist(){
+  var el=document.getElementById("histList");
+  if(!hist.length){ el.innerHTML='<li style="grid-template-columns:1fr;border:none;color:var(--muted)">Nada anotado ainda. No fim de uma prática, toque em "Anotar no meu histórico".</li>'; return; }
+  el.innerHTML=hist.map(function(h){ var c=byId[h.id]; if(!c) return ""; var d=new Date(h.d);
+    return '<li><time datetime="'+h.d+'">'+("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+'</time><span><b>'+esc(c.nome)+'</b>'+(h.depois?' · depois: <span class="pill">'+OUT_LABEL[h.depois]+'</span>':'')+'</span></li>'; }).join("");
+}
+document.getElementById("clearHist").addEventListener("click", function(){ hist=[]; save("hist",hist); renderHist(); });
+
+/* ---------- therapist register ---------- */
+var sel=document.getElementById("r-carta");
+sel.innerHTML='<option value="">Escolher…</option>'+STAGES.map(function(s){ return '<optgroup label="'+s.L+' · '+esc(s.dir)+'">'+CARDS.filter(function(c){return c.etapa===s.k;}).map(function(c){return '<option value="'+c.id+'">'+esc(c.nome)+(c.rascunho?" (rascunho)":"")+'</option>';}).join("")+'</optgroup>'; }).join("");
+var RF=["r-carta","r-1","r-2","r-3","r-4","r-5","r-6"];
+function saveDraft(){ var d={}; RF.forEach(function(k){ d[k]=document.getElementById(k).value; }); save("reg",d); }
+function loadDraft(){ var d=load("reg",{}); RF.forEach(function(k){ document.getElementById(k).value=d[k]||""; }); }
+loadDraft();
+RF.forEach(function(k){ document.getElementById(k).addEventListener("input", saveDraft); document.getElementById(k).addEventListener("change", saveDraft); });
+document.getElementById("regForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var labels=["Carta","Hoje percebi","Meu corpo estava","Experimentei","Depois percebi","Quero lembrar deste recurso","Meu próximo pequeno passo"];
+  var now=new Date();
+  var txt="Registro CALMA · "+now.toLocaleDateString("pt-BR")+"\n"+RF.map(function(k,i){ var v=document.getElementById(k).value; if(k==="r-carta") v=v&&byId[v]?byId[v].nome:""; return labels[i]+": "+(v||"—"); }).join("\n");
+  var box=document.getElementById("regCopy"), st=document.getElementById("regStatus");
+  box.value=txt;
+  try{ navigator.clipboard.writeText(txt).then(function(){ st.textContent="Registro copiado. Cole onde quiser guardar."; box.hidden=true; },function(){ box.hidden=false; box.select(); st.textContent="Selecione o texto abaixo e copie."; }); }
+  catch(err){ box.hidden=false; box.select(); st.textContent="Selecione o texto abaixo e copie."; }
+});
+document.getElementById("regClear").addEventListener("click", function(){ RF.forEach(function(k){ document.getElementById(k).value=""; }); saveDraft(); document.getElementById("regStatus").textContent=""; document.getElementById("regCopy").hidden=true; });
+
+/* ---------- activity sheets ---------- */
+document.getElementById("sheets").innerHTML=FOLHAS.map(function(f){
+  var s=stageOf[f.etapa];
+  var head = s ? letterHtml(f.etapa)+'<div><span class="label">'+esc(s.dir)+'</span><h3>'+esc(f.titulo)+'</h3></div>' : '<span class="letter" style="--k:var(--ink);--kb:var(--tint)">♡</span><div><span class="label">Terapeuta + paciente</span><h3>'+esc(f.titulo)+'</h3></div>';
+  var body = (f.desc?'<p class="desc">'+esc(f.desc)+'</p>':'') + ((f.tela||f.imprimir) ? '<div class="acts">'+(f.tela?'<a class="btn btn-primary" href="'+esc(f.tela)+'" target="_blank" rel="noopener">Preencher na tela</a>':'')+(f.imprimir?'<a class="btn btn-soft" href="'+esc(f.imprimir)+'" target="_blank" rel="noopener">Imprimir</a>':'')+'</div>' : '<div class="slot">Em preparação</div>');
+  return '<div class="sheet'+(s?' L-'+f.etapa:'')+'"><div class="top">'+head+'</div>'+body+'</div>';
+}).join("");
+
+renderFilters(); renderGrid(); renderFavs(); renderHist();
+};
+</script>
+<script src="auth.js"></script>
+
+</body></html>

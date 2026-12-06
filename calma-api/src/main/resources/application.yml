@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: calma-api
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  flyway:
+    enabled: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+calma:
+  jwt:
+    # min 32 chars (bytes)
+    secret: ${CALMA_JWT_SECRET:calma-dev-secret-change-me-min-32-chars!!!!!!!}
+    expiration-ms: ${CALMA_JWT_EXPIRATION_MS:86400000}
+  terms-version: ${CALMA_TERMS_VERSION:2026-10}
+  demo-user:
+    enabled: false

@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  flyway:
+    enabled: false
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+calma:
+  jwt:
+    secret: ${CALMA_JWT_SECRET}
+  demo-user:
+    enabled: false
+
+logging:
+  level:
+    br.com.asa.calma: INFO
+    org.springframework.security: WARN
