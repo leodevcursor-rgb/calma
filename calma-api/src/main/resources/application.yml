@@ -31,3 +31,6 @@ calma:
   terms-version: ${CALMA_TERMS_VERSION:2026-10}
   demo-user:
     enabled: false
+
+trilhas:
+  integration-secret: ${TRILHAS_INTEGRATION_SECRET:}

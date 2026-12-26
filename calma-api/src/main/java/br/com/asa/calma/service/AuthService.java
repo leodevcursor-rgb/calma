@@ -6,12 +6,15 @@ import br.com.asa.calma.repo.AppUserRepository;
 import br.com.asa.calma.repo.TermsAcceptanceRepository;
 import br.com.asa.calma.security.JwtService;
 import br.com.asa.calma.security.UserPrincipal;
+import br.com.asa.calma.web.dto.AuthDtos.AccountRequest;
+import br.com.asa.calma.web.dto.AuthDtos.AccountResponse;
 import br.com.asa.calma.web.dto.AuthDtos.AuthResponse;
 import br.com.asa.calma.web.dto.AuthDtos.LoginRequest;
 import br.com.asa.calma.web.dto.AuthDtos.RegisterRequest;
 import br.com.asa.calma.web.dto.AuthDtos.UserResponse;
 import br.com.asa.calma.web.error.ApiException;
 import java.time.Instant;
+import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -71,6 +74,51 @@ public class AuthService {
       throw new ApiException(HttpStatus.UNAUTHORIZED, "Email ou senha inválidos");
     }
     return toAuthResponse(user);
+  }
+
+  @Transactional
+  public AccountResponse ensureTrilhasAccount(AccountRequest request) {
+    String email = request.email().trim().toLowerCase();
+    String hash = request.passwordHash();
+    if (hash != null && !hash.matches("^\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}$")) {
+      throw new ApiException(HttpStatus.BAD_REQUEST, "passwordHash inválido");
+    }
+    var existing = userRepository.findAllByEmailIgnoreCase(email);
+    boolean created = existing.isEmpty();
+    AppUser user;
+    if (created) {
+      Instant now = Instant.now();
+      user = new AppUser();
+      user.setEmail(email);
+      user.setPasswordHash(
+          hash != null ? hash : passwordEncoder.encode(UUID.randomUUID().toString()));
+      user.setName(request.name() == null || request.name().isBlank() ? null : request.name().trim());
+      user.setRole(UserRole.therapist);
+      user.setCreatedAt(now);
+      user.setUpdatedAt(now);
+      userRepository.save(user);
+    } else {
+      user =
+          existing.stream()
+              .filter(u -> u.isActive() && u.getRole() == UserRole.therapist)
+              .findFirst()
+              .orElseThrow(
+                  () -> new ApiException(HttpStatus.CONFLICT, "E-mail em uso por outra conta"));
+      if (hash != null && !hash.equals(user.getPasswordHash())) {
+        user.setPasswordHash(hash);
+        user.setUpdatedAt(Instant.now());
+        userRepository.save(user);
+      }
+      if ((user.getName() == null || user.getName().isBlank())
+          && request.name() != null
+          && !request.name().isBlank()) {
+        user.setName(request.name().trim());
+        user.setUpdatedAt(Instant.now());
+        userRepository.save(user);
+      }
+    }
+    AuthResponse auth = toAuthResponse(user);
+    return new AccountResponse(auth.token(), auth.user(), created);
   }
 
   @Transactional(readOnly = true)

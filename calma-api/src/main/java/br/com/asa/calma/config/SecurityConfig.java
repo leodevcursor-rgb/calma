@@ -1,7 +1,9 @@
 package br.com.asa.calma.config;
 
+import br.com.asa.calma.security.IntegrationAuthFilter;
 import br.com.asa.calma.security.JwtAuthFilter;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Value;
 import jakarta.servlet.http.HttpServletResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
@@ -37,7 +39,11 @@ public class SecurityConfig {
 
   @Bean
   SecurityFilterChain securityFilterChain(
-      HttpSecurity http, JwtAuthFilter jwtAuthFilter, ObjectMapper objectMapper) throws Exception {
+      HttpSecurity http,
+      JwtAuthFilter jwtAuthFilter,
+      ObjectMapper objectMapper,
+      @Value("${trilhas.integration-secret:}") String integrationSecret)
+      throws Exception {
     http.csrf(csrf -> csrf.disable())
         .cors(Customizer.withDefaults())
         .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -49,6 +55,8 @@ public class SecurityConfig {
                     .permitAll()
                     .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login")
                     .permitAll()
+                    .requestMatchers("/api/v1/internal/**")
+                    .hasAuthority("ROLE_INTEGRATION")
                     .requestMatchers("/api/v1/**")
                     .authenticated()
                     .anyRequest()
@@ -85,6 +93,9 @@ public class SecurityConfig {
                           writeAuthJson(
                               response, objectMapper, HttpServletResponse.SC_FORBIDDEN, msg);
                         }))
+        .addFilterBefore(
+            new IntegrationAuthFilter(integrationSecret),
+            UsernamePasswordAuthenticationFilter.class)
         .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
     return http.build();
   }

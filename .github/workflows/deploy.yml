@@ -40,6 +40,7 @@ jobs:
             CALMA_JWT_SECRET=${{ secrets.CALMA_JWT_SECRET }}
             CALMA_TERMS_VERSION=2026-10
             CALMA_HOST_PORT=8094
+            TRILHAS_INTEGRATION_SECRET=${{ secrets.TRILHAS_INTEGRATION_SECRET }}
             EOF
 
             systemctl enable --now docker

@@ -25,4 +25,10 @@ public final class AuthDtos {
       UUID id, String email, String name, UserRole role, boolean termsAccepted) {}
 
   public record AuthResponse(String token, UserResponse user) {}
+
+  /** Pedido da loja Trilhas. {@code passwordHash} (BCrypt) nulo mantém a senha atual. */
+  public record AccountRequest(
+      @NotBlank @Email String email, String name, String passwordHash) {}
+
+  public record AccountResponse(String token, UserResponse user, boolean created) {}
 }
